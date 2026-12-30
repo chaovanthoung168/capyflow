@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* CapyFlow brand tokens sampled from the logo and constant across themes */
+  --color-cream: #fceed7;
+  --color-paper: #fffaee;
+  --color-cocoa: #44291c;
+  --color-espresso: #2b1810;
+  --color-sky: #52a6f1;
+  --color-sky-deep: #2f7fd4;
+  --color-sky-soft: #dcecfc;
+  --color-honey: #f0c17b;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-instrument), ui-sans-serif, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: #fbf3e3;
+  --foreground: #382216;
+  --card: #fffbf3;
+  --card-foreground: #382216;
+  --popover: #fffbf3;
+  --popover-foreground: #382216;
+  --primary: #44291c;
+  --primary-foreground: #fff8ed;
+  --secondary: #f1e3cd;
+  --secondary-foreground: #44291c;
+  --muted: #f4e9d7;
+  --muted-foreground: #6e5442;
+  --accent: #f1e3cd;
+  --accent-foreground: #44291c;
+  --destructive: #b03a2a;
+  --border: #e4d4bd;
+  --input: #d7c3a7;
+  --ring: #2675ce;
+}
+
+.dark {
+  color-scheme: dark;
+  /* Ink & honey: a warm roasted-charcoal room lit by honey-gold actions and
+     sky-blue highlights, with logo cream for reading. */
+  --background: #12100d;
+  --foreground: #f8efdf;
+  --card: #1d1914;
+  --card-foreground: #f8efdf;
+  --popover: #27221c;
+  --popover-foreground: #f8efdf;
+  --primary: #f2be74;
+  --primary-foreground: #23150a;
+  --secondary: #2b251e;
+  --secondary-foreground: #f6ebdc;
+  --muted: #221d18;
+  --muted-foreground: #c2b3a0;
+  --accent: #342c23;
+  --accent-foreground: #f8efdf;
+  --destructive: #ff9b8a;
+  --border: #443a2e;
+  --input: #57493a;
+  --ring: #7cc3ff;
+}
+
+.dark body {
+  background-color: #12100d;
+  background-image:
+    radial-gradient(920px 580px at 86% -8%, rgba(242, 190, 116, 0.18), transparent 64%),
+    radial-gradient(760px 520px at -8% 34%, rgba(82, 166, 241, 0.12), transparent 62%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #52a6f1;
+    color: #2b1810;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+
+  input[type="color"] {
+    color-scheme: light;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .font-invite-playfair {
+    font-family: var(--font-playfair), Georgia, serif;
+  }
+
+  .font-invite-cormorant {
+    font-family: var(--font-cormorant), Georgia, serif;
+  }
+
+  .font-invite-great-vibes {
+    font-family: var(--font-great-vibes), cursive;
+  }
+
+  .font-invite-instrument {
+    font-family: var(--font-instrument), Arial, sans-serif;
+  }
+
+  .font-invite-bricolage {
+    font-family: var(--font-bricolage), Arial, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Quiet dot grid used behind the invitation artboard */
+  .bg-dot-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--color-muted-foreground) 26%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 16px 16px;
+  }
+
+  /* Slim, quiet scrollbar for the guest thumbnail rail */
+  .scrollbar-subtle {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-muted-foreground) 32%, transparent)
+      transparent;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-subtle::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-muted-foreground) 32%, transparent);
+    background-clip: padding-box;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Invitation fan: one orchestrated entrance, then a calm looping name */
+/* ------------------------------------------------------------------ */
+
+@keyframes fan-deal {
+  from {
+    opacity: 0;
+    transform: translateY(34px) rotate(calc(var(--fan-rot) + 5deg)) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--fan-rot)) scale(1);
+  }
+}
+
+@keyframes fan-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float-note {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--note-rot, -2deg));
+  }
+  50% {
+    transform: translateY(-7px) rotate(var(--note-rot, -2deg));
+  }
+}
+
+.fan-card {
+  --fan-rot: 0deg;
+  position: absolute;
+  animation: fan-deal 0.85s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+  transform: rotate(var(--fan-rot));
+}
+
+.fan-name {
+  display: inline-block;
+  animation: fan-name-in 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.fan-note {
+  animation: float-note 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fan-card,
+  .fan-name,
+  .fan-note {
+    animation: none !important;
+  }
+
+  .fan-card {
+    opacity: 1;
+    transform: rotate(var(--fan-rot));
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
